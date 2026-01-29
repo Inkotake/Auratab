@@ -1,0 +1,39 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <title>AuraTab</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main>
+    <h1>auratab</h1>
+    <div class="row">
+      <span>模式</span>
+      <select id="mode">
+        <option value="peace">安静</option>
+        <option value="conservative">保守</option>
+        <option value="normal">正常</option>
+        <option value="aggressive">激进</option>
+      </select>
+    </div>
+    <div class="row">
+      <label>
+        <input type="checkbox" id="enabled" />
+        已启用
+      </label>
+    </div>
+    <div class="row">
+      <label>
+        <input type="checkbox" id="manualOnly" />
+        仅手动执行
+      </label>
+    </div>
+    <button id="save">保存</button>
+    <button id="runNow" class="ghost">立即执行</button>
+    <button id="openOptions" class="ghost">打开设置</button>
+    <span id="status"></span>
+  </main>
+  <script src="index.js"></script>
+</body>
+</html>

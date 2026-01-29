@@ -1,0 +1,137 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <title>AuraTab 设置</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="layout">
+    <header class="hero">
+      <div>
+        <h1>auratab</h1>
+        <p class="subtitle">工业级标签治理，安全自动化。</p>
+      </div>
+      <label class="switch">
+        <input type="checkbox" id="enabled" />
+        <span class="slider"></span>
+        <span class="switch-label">已启用</span>
+      </label>
+    </header>
+
+    <section class="card">
+      <h2>模式</h2>
+      <div class="row">
+        <select id="mode">
+          <option value="peace">安静</option>
+          <option value="conservative">保守</option>
+          <option value="normal">正常</option>
+          <option value="aggressive">激进</option>
+        </select>
+        <div class="mode-hint" id="modeHint"></div>
+      </div>
+      <label class="switch">
+        <input type="checkbox" id="manualOnly" />
+        <span class="slider"></span>
+        <span class="switch-label">仅手动执行</span>
+      </label>
+      <label class="row">
+        <span>LLM 参与度</span>
+        <select id="llmLevel">
+          <option value="low">低</option>
+          <option value="medium">中</option>
+          <option value="high">高</option>
+        </select>
+      </label>
+    </section>
+
+    <section class="card grid-2">
+      <div>
+        <h2>白名单</h2>
+        <p class="muted">这些域名永不清理。</p>
+        <div class="list-input">
+          <input id="allowInput" type="text" placeholder="example.com" />
+          <button id="allowAdd">添加</button>
+        </div>
+        <div class="pill-list" id="allowList"></div>
+      </div>
+      <div>
+        <h2>黑名单</h2>
+        <p class="muted">这些域名优先清理。</p>
+        <div class="list-input">
+          <input id="blockInput" type="text" placeholder="social.example.com" />
+          <button id="blockAdd">添加</button>
+        </div>
+        <div class="pill-list" id="blockList"></div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>覆盖规则</h2>
+      <p class="muted">按 Tag 组合覆盖阈值（例：content.social+value.low）</p>
+      <div class="override-header">
+        <span>标签组合</span>
+        <span>丢弃(分钟)</span>
+        <span>丢弃后关闭(分钟)</span>
+        <span>归档(分钟)</span>
+        <span></span>
+      </div>
+      <div id="overrideList" class="override-list"></div>
+      <button id="overrideAdd" class="ghost">新增规则</button>
+      <details class="advanced">
+        <summary>高级 JSON</summary>
+        <textarea id="overrides" rows="6" placeholder='{"content.social+value.low":{"discardAfterMinutes":10,"closeAfterDiscardMinutes":60}}'></textarea>
+      </details>
+    </section>
+
+    <section class="card">
+      <h2>LLM 慢速轨道</h2>
+      <div class="grid-2">
+        <label>供应商
+          <select id="llmProvider">
+            <option value="none">无</option>
+            <option value="deepseek">DeepSeek</option>
+            <option value="openai">OpenAI</option>
+            <option value="custom">自定义</option>
+          </select>
+        </label>
+        <label>接口地址
+          <input id="llmEndpoint" type="text" placeholder="https://api.example.com/v1/..." />
+        </label>
+        <label>API Key
+          <input id="llmKey" type="password" />
+        </label>
+        <label>频率(分钟)
+          <input id="llmFrequency" type="number" min="1" step="1" />
+        </label>
+        <label>批次大小
+          <input id="llmBatch" type="number" min="1" step="1" />
+        </label>
+        <label>缓存 TTL(分钟)
+          <input id="llmCache" type="number" min="5" step="5" />
+        </label>
+        <label>超时(毫秒)
+          <input id="llmTimeout" type="number" min="1000" step="500" />
+        </label>
+        <label>每小时预算(估算 tokens)
+          <input id="llmBudgetHour" type="number" min="1000" step="1000" />
+        </label>
+        <label>每日预算(估算 tokens)
+          <input id="llmBudgetDay" type="number" min="5000" step="5000" />
+        </label>
+      </div>
+      <div class="row">
+        <button id="llmTest" class="ghost">测试连接</button>
+        <span id="llmStatus" class="muted"></span>
+      </div>
+    </section>
+
+    <section class="actions">
+      <button id="save" class="primary">保存</button>
+      <button id="reset" class="ghost">恢复默认</button>
+      <span id="status"></span>
+    </section>
+  </main>
+  <script src="index.js"></script>
+</body>
+</html>

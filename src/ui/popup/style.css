@@ -1,0 +1,26 @@
+body {
+  font-family: ui-sans-serif, system-ui, sans-serif;
+  margin: 0;
+  padding: 12px;
+  width: 240px;
+  background: #fff;
+  color: #222;
+}
+main {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+button {
+  padding: 6px 12px;
+}
+.ghost {
+  background: #eef2ff;
+  color: #3730a3;
+  border: none;
+}
